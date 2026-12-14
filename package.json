@@ -1,0 +1,19 @@
+{
+  "name": "fore-smile-pop",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node build.mjs --serve",
+    "build": "node build.mjs"
+  },
+  "dependencies": {
+    "react": "19.2.4",
+    "react-dom": "19.2.4",
+    "@react-three/fiber": "9.6.1",
+    "three": "0.185.1"
+  },
+  "devDependencies": {
+    "esbuild": "0.27.7"
+  }
+}

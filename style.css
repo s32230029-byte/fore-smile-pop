@@ -1,0 +1,64 @@
+*{box-sizing:border-box}
+:root{--ink:#103f30;--paper:#faf7ef;--fine:#d9ded1;--gold:#fdd465;font-family:"Segoe UI",Arial,sans-serif;color:var(--ink);background:var(--paper);font-synthesis:none}
+body,h1,h2,figure,p{margin:0}body{overflow:hidden}button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;display:inline-flex;align-items:center;gap:8px;justify-content:center;transition:background .18s ease,color .18s ease}button:hover{background:#e8eadf}button:focus-visible,input:focus-visible{outline:3px solid #ce9223;outline-offset:3px}
+main{display:grid;grid-template-rows:76px minmax(0,1fr) 82px;height:100vh;height:100dvh;overflow:hidden}
+header{display:flex;align-items:center;gap:24px;padding:0 32px;background:#fffcf5;border-bottom:1px solid var(--fine)}
+header img{width:113px;display:block}header .title{padding-left:24px;border-left:1px solid #d7d6ca;font-size:16px;font-weight:700;letter-spacing:-.4px}
+.tools{margin-left:auto;display:flex;align-items:center;gap:9px}.tools button,.close{height:38px;min-width:38px;border-radius:50px;border:1px solid var(--fine);font-size:13px;font-weight:600;padding:0 9px}
+.tools button:nth-child(2){padding:0 16px}
+article{display:grid;grid-template-columns:clamp(315px,28.5%,432px) minmax(0,1fr);min-height:0}
+.panel{background:var(--paper);position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:safe center;padding:clamp(24px,3.15vw,54px);overflow:auto;z-index:3}
+.upper{text-transform:uppercase;font-weight:750;font-size:11px;letter-spacing:2.1px;line-height:1.32;display:flex;align-items:center;gap:11px}
+.dot{height:10px;width:10px;background:var(--gold);border-radius:100%}
+h1,h2{font-size:clamp(44px,4.05vw,71px);letter-spacing:-.064em;line-height:.99;font-weight:850;white-space:pre-line;margin:19px 0 20px;text-wrap:balance}
+p{font-size:clamp(15px,1.06vw,18px);line-height:1.56;color:#405a50;text-wrap:pretty}
+.spec{font-size:13px;margin-top:18px;color:#496354;border-block:1px solid var(--fine);padding:12px 0;width:100%;font-weight:600}
+.name{margin-top:20px;width:100%}.name div,.levels{display:flex;gap:7px;flex-wrap:nowrap}
+.name label{display:block;margin-bottom:8px;font-size:13px;font-weight:700}
+.name input{border:1px solid #c4cabc;background:white;padding:10px 13px;border-radius:10px;font-size:16px;width:0;flex:1}
+.name button,.levels button{border-radius:10px;padding:10px 16px;font-weight:650;background:var(--ink);color:#fff;font-size:14px}
+.name button:hover{background:#2c664e}.levels{margin-top:20px;width:100%;gap:5px}.levels button{background:#e7e9dc;color:var(--ink);padding:9px 10px;flex:1;white-space:nowrap;font-size:13px}
+.link{color:#226a45;padding:6px 0;margin-top:17px;font-weight:720;font-size:14px}.link:hover{background:none;text-decoration:underline}
+.bottom{margin-top:36px;font-size:13px;color:#52745c;font-weight:650}
+.stage{position:relative;overflow:hidden;min-height:0;touch-action:none;background:#ebd5b7}
+.stage canvas{cursor:grab;display:block}.stage canvas:active{cursor:grabbing}
+.hud{position:absolute;bottom:22px;left:24px;right:24px;display:flex;justify-content:space-between;align-items:center;pointer-events:none}
+.hud span,.spin,.details,[role=status]{font-size:13px;padding:11px 16px;background:#fffdf2ed;border-radius:25px;color:var(--ink);box-shadow:0 3px 12px #3118000c;font-weight:600}
+.spin{pointer-events:auto}.spin[aria-pressed=true]{background:var(--ink);color:white}
+nav{display:flex;align-items:center;justify-content:center;gap:9px;border-top:1px solid var(--fine);background:#fffcf5}
+nav button{border-radius:30px;min-width:124px;font-size:15px;font-weight:650;padding:13px 21px;gap:11px}
+nav b{font-size:14px;font-weight:750;opacity:.65}
+nav button.active,.levels .active{background:var(--ink);color:white}
+nav .active b{color:var(--gold);opacity:1}
+.mobile{display:none}
+.close{position:absolute;top:15px;right:15px}
+.overlay{position:fixed;inset:0;background:#102f27ac;display:grid;place-items:center;z-index:9;padding:15px}
+.guide{position:relative;background:var(--paper);padding:40px;max-width:455px;max-height:95dvh;overflow:auto;border-radius:24px}
+.guide h2{font-size:38px}.guide strong{display:block;margin-top:12px;line-height:1.5}
+.codes{display:flex;gap:15px;justify-content:center;text-align:center;font-weight:600;margin:19px 0}
+.codes img{display:block;width:min(30vw,146px);margin-bottom:6px}
+.guide small{line-height:1.5;color:#42624d}
+[role=status]{position:absolute;top:20px;left:50%;transform:translateX(-50%)}
+@media(max-height:730px){main{grid-template-rows:60px minmax(0,1fr) 64px}.panel{padding:23px 27px}.bottom{display:none}.spec{margin-top:12px}.name{margin-top:13px}h1{font-size:42px;margin:14px 0}.link{margin-top:12px}p{font-size:15px}}
+@media(max-width:880px),(max-height:530px){
+main{grid-template-rows:61px minmax(0,1fr) 74px}article{display:flex;position:relative}
+.panel{display:none}.panel.read{display:flex;position:absolute;inset:0 auto 0 0;width:min(100%,380px);padding:36px 26px;box-shadow:6px 0 20px #17332418}
+.mobile{display:inline-flex}.stage{width:100%;flex:1}.details{position:absolute;bottom:16px;left:14px}
+.hud{bottom:16px;right:14px;left:auto}.hud span{display:none}header{padding:0 16px;gap:14px}
+header img{width:88px}.title{font-size:15px!important;padding-left:14px!important}
+nav{gap:0;padding:0 5px}nav button{flex:1;min-width:0;font-size:clamp(10px,2.83vw,14px);border-radius:14px;padding:9px 0;flex-direction:column;gap:4px}nav b{font-size:12px}
+}
+@media(max-width:620px){.tools span{display:none}.tools{gap:6px}.tools button,.tools button:nth-child(2){min-width:32px;padding:0 8px;height:34px}.title{display:none}.guide{padding:32px 23px}h1{font-size:46px}}
+@media(max-height:490px){main{grid-template-rows:48px minmax(0,1fr) 51px}nav button{flex-direction:row;gap:5px}.panel.read{justify-content:flex-start}}
+.clean{display:block}.clean header,.clean .panel,.clean nav,.clean .hud,.clean .details{display:none}.clean article,.clean .stage{width:100vw;height:100vh;display:block}
+
+.phoneName{display:none}
+@media(max-width:620px) and (min-height:650px){
+ .phoneName{display:flex;position:absolute;z-index:1;left:0;right:0;top:0;padding:22px 14px 18px;align-items:center;flex-direction:column;background:linear-gradient(#fffbf1ef,#fffbf1d9,transparent);pointer-events:none;gap:5px;text-shadow:0 1px 9px #fff}
+ .phoneName small{font-size:10px;letter-spacing:1.65px;text-transform:uppercase;font-weight:700}
+ .phoneName strong{font-size:25px;letter-spacing:-1px}
+ .phoneName p{font-size:13px}
+ .panel.read{z-index:7}
+}
+.clean .phoneName{display:none}
