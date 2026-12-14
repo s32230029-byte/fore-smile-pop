@@ -62,3 +62,12 @@ nav{gap:0;padding:0 5px}nav button{flex:1;min-width:0;font-size:clamp(10px,2.83v
  .panel.read{z-index:7}
 }
 .clean .phoneName{display:none}
+
+.levels{display:grid;grid-template-columns:1fr 1fr}
+.ticker{font-size:13px;color:#5b6b62;margin-top:7px;border-bottom:1px dotted #92a397;padding:3px 0}
+.codes{gap:12px}.codes img{width:min(24vw,142px)}.guide{max-width:min(100%,560px)}
+.phoneName.evening{color:#fff6db;background:linear-gradient(#0a202bcc,transparent);text-shadow:none}
+.codes a{display:block}.codes a:focus{outline:2px solid #397d50}
+
+.phoneName.evening p{color:#ffedbf}
+@media(max-width:620px){.codes{gap:8px}.codes img{width:22vw}.codes figcaption{font-size:13px}}

@@ -1,52 +1,50 @@
 # Fore Coffee · Sip Fore, Smile More
 
-[**Buka demo 3D di GitHub Pages ↗**](https://s32230029-byte.github.io/fore-smile-pop/)
+[**Jelajahi gerai 3D**](https://s32230029-byte.github.io/fore-smile-pop/)  ·  [**Lihat display POP**](https://s32230029-byte.github.io/fore-smile-pop/?view=pop)
 
-Visualisasi interaktif **Share Your Smile** untuk presentasi konsep *point of purchase* (POP) Fore Coffee. Pelanggan melihat poster di pintu masuk, membaca cara ikut di kasir, lalu memotret gelas dengan namanya di konter pengambilan.
+![Fasad kaca dua lantai Fore dengan lampu gantung dan billboard di sisi pintu](preview.png)
 
-![Panggung kayu dengan panel senyum, dua sisi gelas personal dan kartu QR](preview.png)
+Prototipe *window display* dan *point of purchase* (POP) Fore Coffee. Dari luar, pengunjung melihat logo, tulisan di kaca, dan ruang duduk di balik jendela. Billboard digital di dekat pintu berganti antara slogan dan petunjuk partisipasi. Di dalam, pengunjung bisa memindai kartu di kasir atau memotret gelas personal di konter pengambilan.
 
-## Membuka demo
+## Demo interaktif
 
-Unduh proyek, ekstrak ZIP, lalu buka **[index.html](index.html)** di Chrome atau Edge dengan WebGL 2 aktif. Seluruh model dan gambar ada di dalam berkas HTML. Demo bisa dipakai tanpa koneksi internet dan tanpa memasang Node.js.
+Buka tautan di atas atau unduh proyek, ekstrak ZIP dan buka **index.html** di peramban dengan WebGL 2. Model dan tekstur sudah ada dalam HTML. Pembukaan tautan hasil pindai QR membutuhkan koneksi internet.
 
-| Tampilan | Yang bisa dicoba |
-| --- | --- |
-| 1 · Display | Ganti nama di gelas dan klik **Balik**. Putar panggung untuk melihat panel senyum, biji kopi, dan daun. |
-| 2 · Pintu masuk | Lihat poster A3 pada kaca di samping pintu. |
-| 3 · Kasir | Putar kartu akrilik A5 untuk membaca kedua sisi dan buka **Cara ikut kampanye**. |
-| 4 · Ambil kopi | Lihat detail ilustrasi, nama dan QR pada sleeve gelas. |
-| 5 · Gerai | Tampilkan denah lantai 1, lantai 2 atau keduanya. |
+| Tombol | Tampilan | Interaksi |
+| --- | --- | --- |
+| 1 | Gerai | Pilih tampak depan, denah lengkap, lantai 1 atau lantai 2. Ketuk billboard di samping pintu untuk mendekat. |
+| 2 | Billboard | Ketuk layar untuk mengganti pesan atau biarkan berganti otomatis setiap 6,5 detik. |
+| 3 | Kasir | Balik kartu akrilik A5 untuk membaca cara ikut. |
+| 4 | Ambil kopi | Masukkan nama, lalu lihat ilustrasi dan QR pada sisi lain gelas. |
+| 5 | Display | Lihat panggung foto, panel senyum dan sepasang gelas dari berbagai sudut. |
 
-Seret untuk memutar, lalu gulir atau cubit untuk memperbesar. Gunakan tombol **1–5** atau panah kiri dan kanan untuk berpindah tampilan. Tombol **0** mengembalikan kamera. Gunakan **Simpan PNG** untuk mengambil gambar tanpa panel kendali. Di ponsel, ketuk **Detail** untuk membuka pengaturan tampilan.
+Seret untuk memutar. Gulir atau cubit untuk memperbesar. Panah kiri dan kanan memindahkan sudut pandang. Tombol **0** mengembalikan kamera. **Simpan PNG** mengambil gambar tanpa panel kontrol. Di ponsel, ketuk **Detail** untuk membuka panel.
 
-## Catatan produksi
+## QR dan materi kampanye
 
-- Panggung foto menggunakan alas kayu sekitar 56 × 25 cm dan panel hijau melengkung. Ukuran dan bahan merupakan usulan desain.
-- Kampanye berlangsung 1–31 Oktober. Periode unggah konten adalah 18–28 Oktober. Gunakan **#SipForeSmileMore** dan **#ForeMomentsThatMatter**.
-- Dua QR pada kartu dan gelas memuat panduan teks untuk demo. Pemindaian belum dilacak. Sebelum mencetak, siapkan dua tautan resmi yang dapat diukur, ganti matriks QR, dan uji hasil cetak. Periksa juga QR yang menyatu dengan gambar poster.
-- Nama awal di gelas bisa diganti. Aplikasi memproses nama di perangkat pengunjung.
+Tiga QR mengarah ke panduan demo sesuai titik pemindaian. Buka dari [billboard](https://s32230029-byte.github.io/fore-smile-pop/?panduan=layar), [kasir](https://s32230029-byte.github.io/fore-smile-pop/?panduan=kasir) atau [gelas](https://s32230029-byte.github.io/fore-smile-pop/?panduan=gelas).
+
+Materi presentasi mengusulkan periode entri 18–28 Oktober lewat Instagram atau TikTok dengan **#SipForeSmileMore** dan **#ForeMomentsThatMatter**. Ini adalah prototipe. Situs tidak menerima entri atau mencatat jumlah pemindaian. Nama yang diketik untuk gelas hanya diproses di perangkat.
 
 ## Menjalankan dari kode sumber
 
-Gunakan Node.js 20 atau lebih baru serta npm. Jalankan dari folder yang memuat `package.json`.
+Gunakan Node.js 20 atau lebih baru dan npm. Jalankan dari folder yang berisi `package.json`.
 
 ```sh
 npm ci --legacy-peer-deps
 npm run dev
 ```
 
-Buka [http://127.0.0.1:5173](http://127.0.0.1:5173). Jalankan ulang perintah setelah mengubah kode. Untuk memperbarui HTML mandiri, jalankan `npm run build`.
+Buka [http://127.0.0.1:5173](http://127.0.0.1:5173). Setelah mengubah kode, jalankan `npm run build` untuk memperbarui `index.html`. GitHub Pages mengambil hasil build dari direktori utama cabang `main`.
 
-| Lokasi | Isi |
+| Berkas | Isi |
 | --- | --- |
-| `Moment.jsx` | Antarmuka React, kamera, sudut pandang dan interaksi |
-| `Display.jsx` | Panggung foto, model gelas dan penempatan media di gerai |
-| `Print.jsx` | Tekstur, materi cetak, nama pada gelas dan QR |
-| `Building.jsx` dan `Floor1Interior.jsx`, `Floor2Interior.jsx` | Arsitektur gerai dan interior |
-| `fore.png, cupFront.png, cupBack.png, poster.jpg, qr.json` | Logo, ilustrasi gelas, poster dan matriks QR |
-| `style.css` | Antarmuka desktop dan ponsel |
+| `Moment.jsx` dan `style.css` | Antarmuka, kamera, navigasi dan panduan |
+| `Frontage.jsx` | Layar digital, stiker kaca, papan nama dan lampu fasad |
+| `Building.jsx`, `Floor1Interior.jsx`, `Floor2Interior.jsx` | Gerai dan interior dua lantai |
+| `Display.jsx` dan `Print.jsx` | Model panggung, kartu, tekstur dan gelas personal |
+| `qr.json` | Tiga URL beserta matriks QR masing-masing |
 
-Untuk mengganti QR, perbarui `text` dan `bits` untuk `tent` dan `cup` di `qr.json`. Setiap string pada `bits` mewakili satu baris matriks, dengan 1 untuk modul hitam dan 0 untuk putih. Sertakan batas putih empat modul di setiap sisi. Jalankan kembali proses build.
+Jika alamat situs diganti, perbarui URL di README dan build.mjs. Buat ulang nilai `text` dan `bits` pada qr.json dengan empat modul putih di tiap sisi, bangun ulang HTML, dan uji pemindaian.
 
-Visualisasi menggunakan Three.js, React Three Fiber, React dan esbuild. Daftar lisensi dependensi terdapat dalam [THIRD_PARTY_NOTICES.txt](THIRD_PARTY_NOTICES.txt). Model gerai diadaptasi dari proyek Fore Coffee 3D. Identitas Fore Coffee dan materi kampanye digunakan untuk visualisasi konsep ini. Ini adalah prototipe untuk presentasi dan tidak menerima pendaftaran kampanye.
+Model ini diadaptasi dari proyek Fore Coffee 3D untuk presentasi konsep. Visualisasi menggunakan Three.js, React Three Fiber, React dan esbuild. Lihat [lisensi dependensi](THIRD_PARTY_NOTICES.txt).

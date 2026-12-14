@@ -1,13 +1,12 @@
 import React, {useMemo,useEffect} from 'react'
 import * as T from 'three'
 import logo from './fore.png'
-import poster from './poster.jpg'
 import front from './cupFront.png'
 import back from './cupBack.png'
 import codes from './qr.json'
 
 export {logo,codes}
-const files = {logo, poster, front, back}
+const files = {logo, front, back}
 export const photos = {}
 export const prints = {}
 export const C = { green:'#0e5039', jade:'#32764d', sage:'#b8d4a0', lime:'#d9e8b7', yellow:'#ffcc45', mocha:'#473223', cream:'#fff6e5', ink:'#202b24' }
@@ -106,7 +105,7 @@ export function skin(person) {
 export const prep=Promise.all(Object.entries(files).map(async ([name,url])=>{
  const im=new Image();im.src=url;await im.decode();photos[name]=im
 })).then(()=>{
- for(const k of ['logo','poster']) {let t=new T.Texture(photos[k]);t.colorSpace=T.SRGBColorSpace;t.anisotropy=8;t.needsUpdate=true;prints[k]=t}
+ for(const k of ['logo']) {let t=new T.Texture(photos[k]);t.colorSpace=T.SRGBColorSpace;t.anisotropy=8;t.needsUpdate=true;prints[k]=t}
  prints.tent=map(canvas(800,1135,tent))
  prints.tentBack=map(canvas(800,1135,backArt))
  prints.arch=map(canvas(1560,1640,arch))

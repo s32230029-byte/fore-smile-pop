@@ -24,7 +24,7 @@ function Box({ pos, size, color = '#efe9de', rough = 0.9, metal = 0 }) {
 
 function GlassMat() {
   return (
-    <meshPhysicalMaterial color="#cfe8ee" transparent opacity={0.106} roughness={0.05}
+    <meshPhysicalMaterial color="#cfe8ee" transparent opacity={0.055} roughness={0.05}
       metalness={0} envMapIntensity={1.6} side={THREE.DoubleSide} depthWrite={false} />
   )
 }
@@ -117,8 +117,12 @@ function Floor1() {
       <Facade y0={F1} y1={FLOOR_H - 0.5} hasDoor />
       <Door />
       {/* fascia + signage */}
-      <Box pos={[0, FLOOR_H - 0.225, FZ + 0.05]} size={[W + 0.4, 0.55, 0.3]} color="#23523d" rough={0.7} />
-      <group position={[-2.5,3.26,4.226]}><Box pos={[0,0,0]} size={[1.6,0.51,0.04]} color="#fff8e8" /><Print art="logo" p={[0,0,0.021]} w={1.04} h={0.495} /></group>
+      <Box pos={[0, FLOOR_H - 0.225, FZ + 0.05]} size={[W + 0.4, 0.55, 0.3]} color="#885d3e" rough={0.7} />
+      <Box pos={[0,3.52,4.21]} size={[12.4,.043,.074]} color="#3d3021" />
+      <Box pos={[0,3.013,4.21]} size={[12.4,.028,.056]} color="#372c20" />
+      <mesh position={[0,3.022,4.249]}><boxGeometry args={[12.32,.016,.012]} /><meshBasicMaterial color="#ffd893"/></mesh>
+      <Box pos={[3.45,.064,4.405]} size={[1.758,.027,.725]} color="#1b2b26"/>
+      <Print art="strip" unlit p={[3.45,.081,4.43]} rot={[-Math.PI/2,0,0]} w={1.11} h={.2}/>
     </group>
   )
 }
@@ -163,16 +167,13 @@ function Exterior() {
     <group>
       <mesh position={[0, -0.06, 0]} rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
         <planeGeometry args={[80, 80]} />
-        <meshStandardMaterial color="#d9cdb6" roughness={0.95} />
+        <meshStandardMaterial color="#454348" roughness={0.95} />
       </mesh>
-      <Box pos={[0, 0, FZ + 1.6]} size={[W + 6, 0.1, 3.2]} color="#b9b4aa" rough={0.8} />
-      {[-3.5, 0.5].map((x) => (
-        <group key={x} position={[x, 0, FZ + 0.9]}>
-          <Box pos={[0, 0.35, 0]} size={[1.4, 0.6, 0.6]} color="#8b5e3c" rough={0.8} />
-          <mesh position={[-0.3, 0.9, 0]} castShadow><sphereGeometry args={[0.35, 16, 16]} /><meshStandardMaterial color="#2e6b3a" roughness={0.9} /></mesh>
-          <mesh position={[0.3, 0.85, 0]} castShadow><sphereGeometry args={[0.32, 16, 16]} /><meshStandardMaterial color="#3a7d44" roughness={0.9} /></mesh>
-        </group>
-      ))}
+      <Box pos={[0, 0, FZ + 1.6]} size={[W + 6, 0.1, 3.2]} color="#b4a38c" rough={0.8} />
+      {Array.from({length:19},(_,i)=>-9+i).map(x=><Box key={x} pos={[x,.05,5.6]} size={[.011,.003,3.2]} color="#897968"/>)}
+      {[4.8,5.6,6.4,7.2].map(z=><Box key={z} pos={[0,.05,z]} size={[18,.003,.011]} color="#897968"/>)}
+      <Box pos={[0,-.027,7.22]} size={[18,.125,.078]} color="#736251" />
+      <Box pos={[0,.017,7.43]} size={[18,.066,.338]} color="#665950"/>
     </group>
   )
 }
@@ -186,9 +187,14 @@ export default function Building({floor,showRoof=false}) {
       {f1 && <Floor1 />}
       {f1 && <Stairs />}
       {f2 && <Floor2 />}
+      {f2&&showRoof&&<group>
+        <Box pos={[0,6.764,4.199]} size={[12.4,.085,.075]} color="#754929"/>
+        <mesh position={[0,6.74,4.239]}><boxGeometry args={[12.34,.018,.014]} /><meshBasicMaterial color="#ffd386"/></mesh>
+        {[-5.92,5.92].map(x=><Box key={x} pos={[x,5.11,4.02]} size={[.152,3.22,.16]} color="#724d35"/>)}
+      </group>}
       {/* tepi atap depan (selalu tampil di lantai 2) */}
-      {f2 && <Box pos={[0, 2 * FLOOR_H - 0.05, FZ + 0.05]} size={[W + 0.4, 0.3, 0.3]} color="#d8cfbc" rough={0.7} />}
-      {f2 && showRoof && <Box pos={[0, 2 * FLOOR_H - 0.05, 0]} size={[W + 0.4, 0.3, D + 0.4]} color="#efe9de" />}
+      {f2 && <Box pos={[0, 2 * FLOOR_H - 0.05, FZ + 0.05]} size={[W + 0.4, 0.3, 0.3]} color="#97765a" rough={0.7} />}
+      {f2 && showRoof && <Box pos={[0, 2 * FLOOR_H - 0.05, -.133]} size={[W + 0.38, 0.295, D + 0.408]} color="#efe9de" />}
     </group>
   )
 }

@@ -4,6 +4,7 @@ import * as T from 'three'
 import {RoundedBoxGeometry} from 'three/examples/jsm/geometries/RoundedBoxGeometry.js'
 import {B,Cyl,Sph,Tor,woodTex} from './parts'
 import {C,Print,prints,skin,Text} from './Print'
+import {Billboard,Windows} from './Frontage'
 
 const pi=Math.PI
 const gold='#eab04d',ivory='#fff8e8'
@@ -173,32 +174,27 @@ export function Gallery(){
    {[[.297,.091,1],[.244,.156,.81],[.277,.143,-.55],[.139,.185,-1.12],[-.243,.155,.11],[-.236,.17,1.31],[-.222,.151,2.66],[-.298,.068,1.1],[-.122,.173,-.71],[-.103,.169,.19]].map(([x,z,a],i)=><Bean key={i} p={[x,.00042,z]} angle={a} size={1.33}/>)}
  </group>
 }
-export function EntrancePoster({choose}){
- return <group>
-  <group position={[2.033,1.554,4.045]} onClick={e=>{if(e.delta<6){e.stopPropagation();choose?.(1)}}}>
-   <Contact p={[0,0,-.019]} w={.53} d={.73} a={.55} rot={[0,0,0]}/>
-   <Round p={[0,0,-.009]} s={[.321,.452,.014]} r={.003} c={C.green}/>
-   <Print art="poster" w={.297} h={.42} unlit/>
-   {[-1,1].map(k=><group key={k}>
-    <Round p={[0,k*.22,.002]} s={[.331,.017,.012]} c="#b0814e" wood/>
-    {[-1,1].map(j=><Cyl key={j} p={[j*.14,k*.22,.009]} rot={[pi/2,0,0]} r={.0038} h={.003} c={gold}/>)}
-   </group>)}
-   <Line points={[[-.137,.229,0],[0,.357,0],[.137,.229,0]]} c="#665034" r={.0025}/>
-   <Cyl p={[0,.355,-.012]} rot={[pi/2,0,0]} r={.009} h={.042} c="#ad7926"/>
-   <Round p={[0,-.275,-.005]} s={[.317,.058,.006]} c={C.green}/>
-   <Print art="strip" w={.316} h={.0579} p={[0,-.275,0]}/>
-  </group>
-  <group position={[1.168,.05,4.315]}>
-   <Cyl p={[0,.271,0]} r={.204} rtop={.27} h={.54} c="#e9d7b6" seg={60}/>
-   <Cyl p={[0,.544,0]} r={.249} h={.012} c="#5f422c"/>
-   <Bush p={[0,.51,0]} scale={7}/><Bush p={[0,.52,-.09]} scale={8.2} mirror={-1}/>
-  </group>
- </group>
-}
 export const counter=[2.54,1.0303,-2.938]
-export function InStore({choose,...props}){
+export function InStore({choose,message,activate,...props}){
  return <>
-  <EntrancePoster choose={choose}/>
+  <Billboard message={message} activate={activate}/>
+  <Windows/>
+  {[-3.6,-.3].map((x,i)=><group key={x} position={[x,.07,4.887]}>
+    <Contact p={[0,.0008,0]} w={3.16} d={1.26} a={.86}/>
+    <Round p={[0,.283,0]} s={[1.65,.53,.594]} c="#96613c" wood r={.021}/>
+    <Round p={[0,.04,0]} s={[1.55,.08,.542]} c="#312722" r={.012}/>
+    <Round p={[0,.55,0]} s={[1.567,.033,.521]} c="#442d19"/>
+    {[-1,0,1].map((k,j)=><group key={k} position={[k*.511,.542,.003]}>
+      <Bush p={[0,0,0]} scale={j===1?6.3:4.5} mirror={j>0?1:-1}/>
+      <Bush p={[0,0,-.06]} scale={j===1?4:5.3} mirror={j>0?-1:1}/>
+    </group>)}
+  </group>)}
+  <Contact p={[1.27,.07,5.08]} w={2.4} d={1.22} a={.9}/>
+  <group position={[5.36,.067,4.55]}>
+    <Cyl p={[0,.306,0]} r={.221} rtop={.319} h={.594} c="#ecd6a2"/>
+    <Cyl p={[0,.604,0]} r={.296} h={.024} c="#37241e"/>
+    <Bush p={[0,.596,0]} scale={6.8}/><Bush p={[0,.614,-.21]} scale={7.5} mirror={-1}/>
+  </group>
   <group position={counter}><Display choose={choose} {...props}/></group>
   <group position={[2.54,.814,-2.733]}>
    <Round p={[0,0,0]} s={[1.1,.206,.034]} r={.012} c={C.cream}/>
